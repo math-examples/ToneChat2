@@ -1,0 +1,245 @@
+.screen--chat {
+  gap: 0.75rem;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.25rem 0;
+}
+
+.chat-header__who {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--neutral-600);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#partner-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--neutral-900);
+  background: var(--neutral-100);
+}
+
+.status-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.status-pill[data-state="listening"],
+.status-pill[data-state="connecting"] {
+  color: var(--lav-700);
+  background: var(--lav-100);
+}
+
+.status-pill[data-state="listening"]::before,
+.status-pill[data-state="connecting"]::before,
+.status-pill[data-state="sending"]::before,
+.status-pill[data-state="retrying"]::before {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.status-pill[data-state="connected"],
+.status-pill[data-state="delivered"] {
+  color: var(--success);
+  background: #e4f3ea;
+}
+
+.status-pill[data-state="sending"],
+.status-pill[data-state="retrying"],
+.status-pill[data-state="decoding"],
+.status-pill[data-state="stopped"] {
+  color: var(--warning);
+  background: #fbefd9;
+}
+
+.status-pill[data-state="failed"] {
+  color: var(--danger);
+  background: #fbe8e6;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.messages__empty {
+  margin: auto;
+  text-align: center;
+  color: var(--neutral-600);
+  max-width: 28ch;
+}
+
+.bubble-row {
+  display: flex;
+}
+
+.bubble-row--me {
+  justify-content: flex-end;
+}
+
+.bubble-row--them {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 0.7rem 1rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(94, 52, 72, 0.07);
+  animation: rise 300ms ease-out both;
+}
+
+.bubble--me {
+  color: #fff;
+  background: linear-gradient(135deg, #b3587a 0%, var(--rose-700) 100%);
+  border-bottom-right-radius: 6px;
+}
+
+.bubble--them {
+  color: var(--neutral-900);
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-100);
+  border-bottom-left-radius: 6px;
+}
+
+.bubble__text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.bubble__meta {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.bubble--me .bubble__meta {
+  color: #fbe9ef;
+}
+
+.bubble--them .bubble__meta {
+  color: var(--neutral-600);
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--neutral-0);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.composer textarea {
+  resize: none;
+  max-height: 30vh;
+  min-height: 56px;
+}
+
+.composer__meta {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.8125rem;
+  color: var(--neutral-600);
+  margin-top: -0.25rem;
+}
+
+.composer__meta .over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.composer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.composer__row .btn--ghost {
+  min-height: 46px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.tips {
+  background: rgba(255, 253, 251, 0.7);
+  border: 1px solid var(--neutral-100);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.tips summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.tips .tips-list {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .screen--chat {
+    max-width: 640px;
+  }
+}
